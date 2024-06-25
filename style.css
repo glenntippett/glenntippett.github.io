@@ -1,13 +1,9 @@
 html {
   box-sizing: border-box;
-  font-size: 16px;
+  font-size: 18px;
   font-family: "Gill Sans", Helvetica, Arial, sans-serif;
   line-height: 1.5;
   color: black;
-
-  @media (min-width: 768px) {
-    font-size: 18px;
-  }
 }
 
 *,
