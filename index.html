@@ -11,50 +11,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="shortcut icon" href="/assets/favicon.ico" type="image/x-icon">
   <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="https://unpkg.com/tachyons@4.12.0/css/tachyons.min.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="bg-near-white">
-  <header class="bb b--black-10 dark-gray">
-    <nav class="avenir f4 mv3 mh4 mh6-l flex justify-between">
-      <a class="color-inherit dim link" href="/" title="Home" id="title">Glenn Tippett</a>
-      <div>
-        <a class="color-inherit link dim mr4-l mr3" href="https://github.com/glenntippett" target="_blank"
-          title="Github"><img src="./assets/github.svg" alt="Github"></a>
-        <a href="mailto:foil-conifer0g@icloud.com?subject=New enquiry from your website&body=Hey, it's Glenn here - just letting you know that I use email masking, hence the funny address. But rest assured I receive these emails."
-          title="Contact" class="color-inherit link dim"><img src="./assets/mail.svg" alt="Email"></a>
-      </div>
+<body>
+  <div class="marquee">
+    <div class="marquee__content">
+      <span>Hello there!</span>
+      <span>This site is under construction, so check back soon and there will hopefully be something more exciting for
+        you to see.</span>
+    </div>
+    <div class="marquee__content">
+      <span>Hello there!</span>
+      <span>This site is under construction, so check back soon and there will hopefully be something more exciting for
+        you to see.</span>
+    </div>
+  </div>
+
+  <header class="header container">
+    <nav class="header__nav">
+      <a href="/" class="header__nav--item">
+        <h4 class="header__nav--title">G.</h4>
+      </a>
+      <ul class="header__nav--links header__nav--item">
+        <li class="hover-text"><a href="/">Projects</a></li>
+        <li class="hover-text"><a href="/">Scratchpad</a></li>
+        <li class="hover-text"><a href="/">Blog</a></li>
+        <li class="hover-text"><a href="/">Contact</a></li>
+      </ul>
     </nav>
+
+    <section class="bio card--text-center">
+      <h5 class="card__heading">Hey, I'm Glenn</h5>
+      <p class="card__content">Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt libero
+        exercitationem, voluptatum
+        consequatur et provident doloribus quae ipsum ipsa architecto eaque. Iusto voluptatibus impedit deleniti
+        aliquid necessitatibus! Distinctio, porro ut?</p>
+      <a class="btn">Say hello</a>
+    </section>
   </header>
 
-  <main class="mh4 mh6-l">
-    <section class="avenir f4 measure dark-gray mv5 lh-copy ">
-      <p>
-        Hey, I'm Glenn, a developer living in Melbourne, Australia.
-      </p>
-      <p>
-        I'm currently building full stack web applications using TypeScript, React and
-        GraphQL on top of Express and a serverless architecture of AWS Lambda, Step Functions, EventBridge and SQS (to
-        name a few)
-        with provisioning using Terraform.
-      </p>
-      <p>
-        Beyond my day job, I am passionate about advocating for tech education. You'll often find me instructing
-        programming with Ruby on Rails at a web development bootcamp.
-      </p>
-    </section>
+  <main>
+    <div class="container">
+      <div class="some-content">
+        <div class="card">
+          <h5 class="card__heading">Lorem, ipsum dolor</h5>
+          <p class="card__content">Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt libero
+            exercitationem,
+            voluptatum
+            consequatur et provident doloribus quae ipsum ipsa architecto eaque. Iusto voluptatibus impedit deleniti
+            aliquid necessitatibus! Distinctio, porro ut?</p>
+        </div>
+        <div class="card">
+          <h5 class="card__heading">Lorem, ipsum dolor</h5>
+          <p class="card__content">Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt libero
+            exercitationem,
+            voluptatum
+            consequatur et provident doloribus quae ipsum ipsa architecto eaque. Iusto voluptatibus impedit deleniti
+            aliquid necessitatibus! Distinctio, porro ut?</p>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <footer class="ph6-l ph4 pv5 bt b--black-10 black-70">
-    <div class="f5">
-      <a href="#" title="Home" class="dib pr2 mid-gray dim no-underline">Home</a>
-      <a href="https://github.com/glenntippett" target="_blank" title="Github"
-        class="dib ph2 mid-gray dim no-underline">Github</a>
-
-      <a href="mailto:foil-conifer0g@icloud.com?subject=New enquiry from your website&body=Hey, it's Glenn here - just letting you know that I use email masking, hence the funny address. But rest assured I receive these emails."
-        title="Contact" class="dib pl2 mid-gray dim no-underline">Contact</a>
+  <footer>
+    <div class="container">
+      <div class="footer__content">
+        <h6>Glenn Tippett</h6>
+        <p>Full-stack developer</p>
+      </div>
     </div>
   </footer>
+
+
 
 </body>
 
