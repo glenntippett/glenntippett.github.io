@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Country &amp; Genre</title>
+  <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .generator {
+      max-width: 480px;
+      margin: 4rem auto;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .generator p {
+      margin: 1rem 0;
+    }
+
+    .generator .btn {
+      margin: 0.25rem;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card generator">
+    <h5>Random Generator</h5>
+    <p>Country: <strong id="country">—</strong></p>
+    <p>Genre: <strong id="genre">—</strong></p>
+    <button class="btn" id="country-btn">Country</button>
+    <button class="btn" id="genre-btn">Genre</button>
+    <button class="btn" id="both-btn">Both</button>
+  </main>
+
+  <script>
+    const countries = [
+      "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina",
+      "Armenia", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados",
+      "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana",
+      "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia", "Cameroon",
+      "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo",
+      "Costa Rica", "Côte d'Ivoire", "Croatia", "Cuba", "Cyprus", "Czechia",
+      "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", "Dominican Republic",
+      "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini",
+      "Ethiopia", "Fiji", "Finland", "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana",
+      "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Honduras",
+      "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy",
+      "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kuwait", "Kyrgyzstan", "Laos",
+      "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg",
+      "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania",
+      "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco",
+      "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua",
+      "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman", "Pakistan", "Palau",
+      "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland",
+      "Portugal", "Qatar", "Romania", "Russia", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia",
+      "Saint Vincent and the Grenadines", "Samoa", "San Marino", "São Tomé and Príncipe",
+      "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia",
+      "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain",
+      "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria", "Tajikistan", "Tanzania",
+      "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey",
+      "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom",
+      "United States", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam",
+      "Yemen", "Zambia", "Zimbabwe"
+    ];
+
+    const genres = [
+      // Rock
+      "Rock", "Rock and Roll", "Rockabilly", "Hard Rock", "Soft Rock", "Classic Rock", "Arena Rock",
+      "Alternative Rock", "Indie Rock", "Garage Rock", "Psychedelic Rock", "Progressive Rock",
+      "Art Rock", "Glam Rock", "Southern Rock", "Blues Rock", "Folk Rock", "Surf Rock", "Stoner Rock",
+      "Krautrock", "Math Rock", "Post-Rock", "Space Rock", "Noise Rock", "Grunge", "Post-Grunge",
+      "Britpop", "Madchester", "Shoegaze", "Dream Pop", "Jangle Pop", "Power Pop", "Slowcore",
+      "Emo", "Midwest Emo", "Screamo", "Pop Rock", "Yacht Rock", "Heartland Rock", "J-Rock",
+      "Visual Kei", "Anatolian Rock", "Desert Blues",
+      // Punk
+      "Punk Rock", "Hardcore Punk", "Post-Punk", "Pop Punk", "Skate Punk", "Crust Punk",
+      "Anarcho-Punk", "Oi!", "Street Punk", "Ska Punk", "Celtic Punk", "Folk Punk", "Horror Punk",
+      "Riot Grrrl", "Garage Punk", "Egg Punk", "Post-Hardcore", "Melodic Hardcore", "Cowpunk",
+      // Metal
+      "Heavy Metal", "Thrash Metal", "Death Metal", "Black Metal", "Doom Metal", "Sludge Metal",
+      "Power Metal", "Speed Metal", "Glam Metal", "Nu Metal", "Metalcore", "Deathcore",
+      "Grindcore", "Progressive Metal", "Djent", "Symphonic Metal", "Gothic Metal", "Folk Metal",
+      "Viking Metal", "Pagan Metal", "Industrial Metal", "Groove Metal", "Drone Metal",
+      "Post-Metal", "Blackgaze", "Mathcore", "Stoner Metal", "NWOBHM", "Rap Metal",
+      // Pop
+      "Pop", "Synth-Pop", "Electropop", "Dance-Pop", "Teen Pop", "Bubblegum Pop", "Baroque Pop",
+      "Chamber Pop", "Art Pop", "Indie Pop", "Hyperpop", "Bedroom Pop", "Sophisti-Pop", "Twee Pop",
+      "Europop", "Italo Disco", "K-Pop", "J-Pop", "C-Pop", "Mandopop", "Cantopop", "City Pop",
+      "Shibuya-kei", "Kayōkyoku", "Enka", "Schlager", "Chanson", "Yé-yé", "Latin Pop", "Arabic Pop",
+      "Turkish Pop", "Persian Pop", "Indipop", "OPM", "T-Pop", "V-Pop", "P-Pop",
+      "Sunshine Pop", "Psychedelic Pop", "Hypnagogic Pop", "Vaporwave", "Chillwave",
+      // Electronic
+      "Electronic", "House", "Deep House", "Tech House", "Progressive House", "Acid House",
+      "Chicago House", "Garage House", "Electro House", "Tropical House", "French House",
+      "Afro House", "Amapiano", "Gqom", "Kwaito", "Lo-fi House", "Techno", "Detroit Techno",
+      "Minimal Techno", "Acid Techno", "Hard Techno", "Industrial Techno", "Dub Techno", "Trance",
+      "Psytrance", "Goa Trance", "Uplifting Trance", "Hard Trance", "Drum and Bass", "Liquid Funk",
+      "Neurofunk", "Jungle", "Breakbeat", "Big Beat", "Breakcore", "Dubstep", "Brostep", "Riddim",
+      "UK Garage", "2-Step", "Speed Garage", "Grime", "UK Funky", "Bassline", "Footwork",
+      "Juke", "Ghetto House", "Baltimore Club", "Jersey Club", "Miami Bass", "Electro",
+      "Electroclash", "EBM", "Industrial", "Ambient", "Dark Ambient", "Drone", "Downtempo",
+      "Trip Hop", "Chillout", "Lounge", "Nu Jazz", "Acid Jazz", "IDM", "Glitch", "Glitch Hop",
+      "Microhouse", "Hardcore Techno", "Gabber", "Happy Hardcore", "Hardstyle", "Jumpstyle",
+      "Eurodance", "Eurobeat", "Hi-NRG", "Synthwave", "Darksynth", "Outrun", "Chiptune",
+      "Witch House", "Future Bass", "Future Garage", "Wave", "Phonk", "Drift Phonk", "Moombahton",
+      "Trap (EDM)", "Electro Swing", "Balearic Beat", "New Beat", "Berlin School", "Kosmische",
+      "Plunderphonics", "Ambient Techno", "Leftfield", "Bass Music", "Deconstructed Club",
+      "Baile Funk", "Nightcore", "Frenchcore", "Speedcore",
+      // Hip hop
+      "Hip Hop", "Boom Bap", "East Coast Hip Hop", "West Coast Hip Hop", "Southern Hip Hop",
+      "G-Funk", "Gangsta Rap", "Conscious Hip Hop", "Jazz Rap", "Alternative Hip Hop",
+      "Abstract Hip Hop", "Trap", "Drill", "UK Drill", "Chicago Drill", "Brooklyn Drill", "Crunk",
+      "Snap", "Hyphy", "Chopped and Screwed", "Horrorcore", "Cloud Rap", "Emo Rap", "Mumble Rap",
+      "Rage", "Plugg", "Pluggnb", "Memphis Rap", "Bounce", "Lo-fi Hip Hop", "Instrumental Hip Hop",
+      "Turntablism", "Nerdcore", "Christian Hip Hop", "Afroswing", "Road Rap", "French Hip Hop",
+      "German Hip Hop", "Japanese Hip Hop", "Korean Hip Hop",
+      // R&B / Soul / Funk
+      "R&B", "Contemporary R&B", "Alternative R&B", "New Jack Swing", "Neo Soul", "Soul",
+      "Northern Soul", "Southern Soul", "Motown", "Philly Soul", "Psychedelic Soul",
+      "Blue-Eyed Soul", "Quiet Storm", "Doo-Wop", "Funk", "P-Funk", "Boogie", "Go-Go",
+      "Disco", "Nu-Disco", "Post-Disco", "Space Disco", "Gospel", "Contemporary Christian",
+      "Spirituals",
+      // Jazz
+      "Jazz", "Swing", "Big Band", "Bebop", "Hard Bop", "Cool Jazz", "Modal Jazz", "Free Jazz",
+      "Avant-Garde Jazz", "Spiritual Jazz", "Jazz Fusion", "Smooth Jazz", "Latin Jazz",
+      "Afro-Cuban Jazz", "Gypsy Jazz", "Dixieland", "Ragtime", "Stride", "Soul Jazz",
+      "Vocal Jazz", "Ethio-Jazz", "Third Stream", "Post-Bop", "Jazz Funk", "Chamber Jazz",
+      // Blues
+      "Blues", "Delta Blues", "Chicago Blues", "Texas Blues", "Piedmont Blues", "Electric Blues",
+      "Jump Blues", "Boogie-Woogie", "Country Blues", "Soul Blues", "Swamp Blues", "Hill Country Blues",
+      // Country / Folk
+      "Country", "Bluegrass", "Honky Tonk", "Outlaw Country", "Alt-Country", "Americana",
+      "Country Pop", "Bro-Country", "Western Swing", "Nashville Sound", "Bakersfield Sound",
+      "Red Dirt", "Texas Country", "Cajun", "Zydeco", "Old-Time", "Appalachian Folk", "Folk",
+      "Contemporary Folk", "Indie Folk", "Freak Folk", "Psych Folk", "Anti-Folk", "Neofolk",
+      "Chamber Folk", "Singer-Songwriter", "Sea Shanty", "Celtic", "Irish Traditional",
+      "Scottish Traditional", "Nordic Folk", "Sami Joik", "Klezmer", "Polka", "Fado", "Flamenco",
+      "Rebetiko", "Laïko", "Balkan Brass", "Turbo-Folk", "Chalga", "Manele", "Sevdalinka",
+      "Russian Romance", "Bard Music", "Tuvan Throat Singing", "Yodel",
+      // Latin & Caribbean
+      "Salsa", "Merengue", "Bachata", "Cumbia", "Cumbia Villera", "Champeta", "Vallenato",
+      "Reggaeton", "Dembow", "Latin Trap", "Bossa Nova", "Samba", "Pagode", "Forró", "Axé",
+      "MPB", "Sertanejo", "Tropicália", "Choro", "Frevo", "Tango", "Nuevo Tango", "Milonga",
+      "Chacarera", "Mariachi", "Ranchera", "Norteño", "Banda", "Corridos", "Corridos Tumbados",
+      "Tejano", "Son Cubano", "Son Jarocho", "Mambo", "Cha-Cha-Chá", "Rumba", "Bolero", "Danzón",
+      "Timba", "Nueva Trova", "Nueva Canción", "Andean Music", "Huayno", "Chicha", "Latin Rock",
+      "Rock en Español", "Bomba", "Plena", "Kompa", "Zouk", "Soca", "Calypso", "Chutney",
+      "Steelpan", "Punta", "Mento", "Ska", "Rocksteady", "Reggae", "Roots Reggae", "Dub",
+      "Lovers Rock", "Dancehall", "Ragga", "Reggae Fusion", "Two-Tone",
+      // African
+      "Afrobeat", "Afrobeats", "Afro-Pop", "Highlife", "Hiplife", "Jùjú", "Fuji", "Apala",
+      "Soukous", "Congolese Rumba", "Ndombolo", "Makossa", "Bikutsi", "Mbalax", "Mbaqanga",
+      "Isicathamiya", "Marabi", "Kwela", "Benga", "Bongo Flava", "Taarab", "Genge", "Gengetone",
+      "Chimurenga", "Sungura", "Kuduro", "Kizomba", "Semba", "Coupé-Décalé", "Zouglou", "Raï",
+      "Gnawa", "Chaabi", "Malouf", "Tuareg Rock", "Wassoulou", "Griot",
+      "Azonto", "Alté", "Afro-Fusion", "Shangaan Electro", "Singeli", "Morna", "Funaná", "Batuque",
+      "Mapouka",
+      // Middle East / South & Central Asia
+      "Arabic Classical", "Maqam", "Khaleeji", "Dabke", "Mahraganat", "Shaabi", "Mizrahi",
+      "Persian Classical", "Turkish Classical", "Arabesque", "Türkü", "Qawwali", "Ghazal", "Sufi",
+      "Hindustani Classical", "Carnatic", "Bollywood", "Filmi", "Bhangra", "Punjabi Pop",
+      "Bhajan", "Kirtan", "Baul", "Rabindra Sangeet", "Lavani", "Desi Hip Hop",
+      "Mugham", "Shashmaqam",
+      // East & Southeast Asia / Pacific
+      "Gagaku", "Min'yō", "Taiko", "Anison", "Vocaloid", "Trot", "Pansori", "Gugak",
+      "Chinese Opera", "Guoyue", "Gamelan", "Dangdut", "Kroncong", "Jaipongan", "Pinpeat",
+      "Luk Thung", "Mor Lam", "Kundiman", "Pinoy Rock", "Hula", "Slack-Key Guitar",
+      "Pacific Reggae", "Haka", "Aboriginal Australian Music", "Pub Rock", "Dunedin Sound",
+      // Classical & art music
+      "Classical", "Medieval", "Gregorian Chant", "Renaissance", "Baroque", "Classical Period",
+      "Romantic", "Impressionist", "Modernist", "Minimalism", "Serialism", "Neoclassical",
+      "Contemporary Classical", "Post-Minimalism", "Opera", "Operetta", "Chamber Music",
+      "Choral", "Sacred Music", "Art Song", "Lieder", "Symphonic", "Film Score",
+      "Video Game Music", "Musical Theatre", "Cabaret", "Vaudeville", "Barbershop",
+      "Electroacoustic", "Musique Concrète", "Spectral Music", "Microtonal", "Avant-Garde",
+      "Sound Art", "Field Recordings",
+      // Experimental & other
+      "Noise", "Harsh Noise Wall", "Power Electronics", "Free Improvisation", "Lowercase",
+      "New Age", "Space Music", "Meditation Music", "Easy Listening", "Exotica",
+      "Library Music", "Muzak", "Children's Music", "Novelty", "Comedy Music", "Spoken Word",
+      "Beat Poetry", "A Cappella", "Marching Band", "Brass Band", "Military Music",
+      "Christmas Music", "Lo-fi", "Indietronica", "Folktronica", "Nu Gaze",
+      "Coldwave", "Darkwave", "Gothic Rock", "Deathrock", "Ethereal Wave", "Neue Deutsche Welle",
+      "Neue Deutsche Härte", "New Wave", "New Romantic", "No Wave", "Minimal Wave", "Post-Punk Revival",
+      "Dance-Punk", "Indie Sleaze", "Nu Rave", "Ska Revival", "Jam Band", "Swamp Rock",
+      "Hawaiian Steel Guitar", "Seapunk", "Hexd", "Digicore",
+      "Sigilkore"
+    ];
+
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+    const countryEl = document.getElementById("country");
+    const genreEl = document.getElementById("genre");
+
+    const newCountry = () => (countryEl.textContent = pick(countries));
+    const newGenre = () => (genreEl.textContent = pick(genres));
+
+    document.getElementById("country-btn").addEventListener("click", newCountry);
+    document.getElementById("genre-btn").addEventListener("click", newGenre);
+    document.getElementById("both-btn").addEventListener("click", () => {
+      newCountry();
+      newGenre();
+    });
+  </script>
+</body>
+
+</html>
