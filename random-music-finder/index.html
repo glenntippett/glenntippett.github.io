@@ -24,6 +24,16 @@
       font-size: 1rem;
       font-family: inherit;
     }
+
+    .history {
+      margin: 0 auto 4rem;
+      text-align: left;
+    }
+
+    .history ol {
+      list-style: decimal inside;
+      margin: 1rem 0;
+    }
   </style>
 </head>
 
@@ -36,6 +46,12 @@
     <button class="btn" id="genre-btn">Genre</button>
     <button class="btn" id="both-btn">Both</button>
   </main>
+
+  <section class="card generator history">
+    <h6>History</h6>
+    <ol id="history" reversed></ol>
+    <button class="btn" id="clear-btn">Clear history</button>
+  </section>
 
   <script>
     const countries = [
@@ -196,15 +212,54 @@
     const countryEl = document.getElementById("country");
     const genreEl = document.getElementById("genre");
 
+    const historyEl = document.getElementById("history");
+    const STORAGE_KEY = "random-music-finder-history";
+    let history = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    const renderHistory = () => {
+      historyEl.innerHTML = "";
+      history.forEach((entry) => {
+        const li = document.createElement("li");
+        li.textContent = `${entry.country} — ${entry.genre}`;
+        historyEl.appendChild(li);
+      });
+    };
+
+    // Save the current country + genre as a new history entry (newest first)
+    const save = () => {
+      history.unshift({ country: countryEl.textContent, genre: genreEl.textContent });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+      renderHistory();
+    };
+
     const newCountry = () => (countryEl.textContent = pick(countries));
     const newGenre = () => (genreEl.textContent = pick(genres));
 
-    document.getElementById("country-btn").addEventListener("click", newCountry);
-    document.getElementById("genre-btn").addEventListener("click", newGenre);
+    document.getElementById("country-btn").addEventListener("click", () => {
+      newCountry();
+      save();
+    });
+    document.getElementById("genre-btn").addEventListener("click", () => {
+      newGenre();
+      save();
+    });
     document.getElementById("both-btn").addEventListener("click", () => {
       newCountry();
       newGenre();
+      save();
     });
+    document.getElementById("clear-btn").addEventListener("click", () => {
+      history = [];
+      localStorage.removeItem(STORAGE_KEY);
+      renderHistory();
+    });
+
+    // Restore the last result and the history on page load
+    if (history.length) {
+      countryEl.textContent = history[0].country;
+      genreEl.textContent = history[0].genre;
+    }
+    renderHistory();
   </script>
 </body>
 
